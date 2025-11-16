@@ -1,0 +1,115 @@
+* {
+     box-sizing: border-box; 
+     margin: 0; 
+     padding: 0;
+     }
+html,body {
+     height: 100%; 
+     font-family: Arial;
+      color: #c42323;
+    font-size: 18px;   /* default 16px hota hai */
+    padding: 20px 0;   /* top-bottom padding */
+}
+
+     
+.container {
+     width: 90%; 
+     max-width: 1100px;
+      margin: 0 auto;
+     }
+
+
+.site-header {
+     background: #fff;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 10; 
+}
+.header-inner {
+     display:flex;
+      align-items:center;
+       justify-content:space-between; 
+       padding: 18px 0; 
+    }
+
+.logo {
+    font-weight:700;
+    color: #2b6cb0; 
+    font-size: 35px;
+ }
+
+
+.main-nav {
+     display:flex;
+      gap: 75px;
+     }
+.main-nav a {
+     text-decoration:black; 
+     color: #333;
+      padding:6px 8px;
+     border-radius:6px; 
+     transition: background 0.3s ease-in-out;
+     }
+.main-nav a:hover { background: #f3f6fb; }
+
+
+.nav-toggle { display:none; background:transparent; border:0; font-size:1.2rem; cursor:pointer; }
+
+
+.hero { 
+    padding: 48px 0;
+    background: linear-gradient(180deg, #e8f5e9 0%, #f7fbf9 100%);
+    }
+.hero-inner { 
+    display:grid;
+     grid-template-columns: 1fr 480px; 
+     gap: 32px;
+     align-items:center;
+     }
+
+    
+.hero-text h1 {
+     font-size: clamp(1.6rem, 3.6vw, 2.4rem); 
+     margin-bottom:12px;
+    margin-top: 50px;   /* jitna neeche chahiye utna value badha sakti ho */
+ color:#0f172a; 
+    }
+.hero-text p {
+     margin-bottom:18px; 
+     color:#334155; 
+     line-height:1.5;
+     }
+.btn { 
+    display:inline-block;
+     text-decoration:none; 
+     padding:12px 18px;
+      border-radius:10px;
+       font-weight:600; 
+    }
+.btn.primary {
+     background:#2563eb;
+      color:white;
+     }
+
+
+.hero-image img { width:100%; height:auto; border-radius:12px; box-shadow: 0 6px 20px rgba(16,24,40,0.06); }
+
+
+.site-footer { border-top: 1px solid #eee; padding: 20px 0; background:#fff; margin-top: 40px; }
+.footer-inner { display:flex; justify-content:space-between; align-items:center; gap: 12px; flex-wrap:wrap; }
+.social a { text-decoration:none; margin-left:10px; padding:6px 8px; border-radius:8px; border:1px solid #e6eefc; }
+
+
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; text-align:center; }
+  .hero-image { order: -1; } 
+  .header-inner { gap:12px; }
+}
+
+@media (max-width: 720px) {
+  .main-nav {
+     position: absolute; top:68px; right:10px; background:#fff; flex-direction:column; padding:12px; border-radius:10px; box-shadow:0 8px 24px rgba(2,6,23,0.08); display:none; }
+  .main-nav.open { display:flex; }
+  .nav-toggle { display:block; }
+}
